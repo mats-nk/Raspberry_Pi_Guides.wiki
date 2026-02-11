@@ -3,151 +3,6 @@
 ## A Beginner's Guide Table of Contents 
 
 
-```
-1 Colophon
-
-2 Introduction
-2.1 What’s Not Covered
-2.2 Requirements
-2.3 Conventions
-
-3 Selecting A Method
-3.1 The Difference Between Boot Or Login
-3.2 Available Methods
-3.3 Selecting A Method
-
-4 Command Line Programs and Scripts
-4.1 Using .bashrc Or .profile
-4.1.1 Advatages
-4.1.2 Disadvantages
-4.1.3 Basic Usage
-4.1.4 Advanced Usage
-4.1.4.1 Programs That Do Not Exit Immediately
-4.1.4.2 Capturing Output And Errors
-4.2 Using /etc/rc.local
-4.2.1 Advantages
-4.2.2 Disadvantages
-4.2.3 Basic Usage
-4.2.4 Advanced Usage
-4.2.4.1 Programs That Do Not Exit Immediately
-4.2.4.2 Capturing Output And Errors
-4.2.4.3 Running As A User Other Than Root
-4.2.5 Creating /etc/rc.local
-4.3 Using cron
-4.3.1 Advantages
-4.3.2 Disadvantages
-4.3.3 Basic Usage
-4.3.4 Advanced Usage
-4.3.4.1 Using root’s crontab
-4.3.4.2 Running More Than One Program
-4.3.4.3 Capturing Output And Errors
-4.4 Using A Systemd Service
-4.4.1 Advantages
-4.4.2 Disadvantages
-4.4.3 Creating A .service File
-4.4.3.1 The [Unit] Section
-4.4.3.2 The [Service] Section
-4.4.3.3 The [Install] Section
-4.4.4 Installing A Service
-4.4.5 Advanced Usage
-4.4.5.1 Per User Services
-4.4.5.2 Starting A Service After The Network Is Up
-4.4.5.3 Handling Input And Output
-4.4.5.4 Further Reading
-
-5 Desktop (GUI) Programs - X11
-5.1 When The Full Desktop Is Required
-5.1.1 Autostart Via The autostart File
-5.1.1.1 Advantages
-5.1.1.2 Disadvantages
-5.1.1.3 Usage
-5.1.2 Autostart Via A .desktop File
-5.1.2.1 Advantages
-5.1.2.2 Disadvantages
-5.1.2.3 Usage
-5.1.3 Via A Systemd Services
-5.1.3.1 Advantages
-5.1.3.2 Disadvantages
-5.1.3.3 Creating A .service File
-5.1.3.4 Installing The Service
-5.1.3.5 Advanced Usage
-5.2 When The Full Desktop Is Not Required
-5.2.1 Autostart Via The autostart File
-5.2.1.1 Advantages
-5.2.1.2 Disadvantages
-5.2.1.3 Usage
-5.2.2 Autostart Via A .desktop File
-5.2.2.1 Advantages
-5.2.2.2 Disadvantages
-5.2.2.3 Usage
-5.2.3 Via A Systemd Service And Automatic Login
-5.2.3.1 Advantages
-5.2.3.2 Disadvantages
-5.2.3.3 Disable The Default Autostart
-5.2.3.4 Creating A .service File
-5.2.3.5 Installing The Service
-5.2.3.6 Advanced Usage
-5.2.4 Without Automatic Login
-5.2.4.1 Advantages
-5.2.4.2 Disadvantages
-5.2.4.3 OS Configuration
-5.2.4.4 Usage
-
-6 Desktop (GUI) Programs - Wayland/Wayfire
-6.1 When The Full Desktop Is Required
-6.1.1 Autostart Via wayfire.ini
-6.1.1.1 Advantages
-6.1.1.2 Disadvantages
-6.1.1.3 Usage
-6.1.2 Autostart Via A .desktop File
-6.1.2.1 Advantages
-6.1.2.2 Disadvantages
-6.1.2.3 Usage
-6.2 When The Full Desktop Is Not Required
-
-7 Desktop (GUI) Programs - Wayland/labwc
-7.1 When The Full Desktop Is Required
-7.1.1 Autostart Via wayfire.ini
-7.1.1.1 Advantages
-7.1.1.2 Disadvantages
-7.1.1.3 Usage
-7.1.2 Autostart Via A .desktop File
-7.1.2.1 Advantages
-7.1.2.2 Disadvantages
-7.1.2.3 Usage
-7.2 When The Full Desktop Is Not Required
-
-8 Hints And Tips
-
-9 Troubleshooting
-9.1 First Find The Error
-9.1.1 .bashrc and .profile
-9.1.2 /etc/rc.local
-9.1.3 Cron
-9.1.4 Systemd Services
-9.1.5 Autostart Via The autostart File
-9.1.6 Autostart Via A .desktop File
-9.1.7 GUI Programs Without The Full Desktop
-9.2 Once You Have The Error
-9.3 Common Issues, Their Causes, And Potential Solutions
-9.3.1 It works in Thonny or in a logged in shell but not when started at system boot
-9.3.2 Log File Is Empty
-9.3.3 Command or file not found
-9.3.4 My Program Can’t Find A file It Needs
-9.3.5 Output Files Are Not Created Or Updated Or Are Written In The Wrong Place
-9.3.6 Command Or Program Cannot Access The Network
-9.3.7 Python Complains That a Method, Class, etc. Is Unknown
-9.3.8 Python Cannot Import A Module
-9.3.9 Python Cannot Import A Custom Module
-9.3.10 Cannot Open Display
-9.3.11 Python and Virtual Environments
-
-10 Change Log
-10.1 2025-02-25
-10.2 2025-02-15
-10.3 2023-11-21
-```
-
 # 1 Colophon 
 
 This document is Copyright 2021 and released under a Creative Commons Attribution-
@@ -390,45 +245,29 @@ Commands will run at the next (re)boot.
 
 A trivial example based on RPiOS’ default rc.local: 
 
+```
 #!/bin/sh -e 
-
 #
-
 # rc.local 
-
 #
-
 # This script is executed at the end of each multiuser runlevel. 
-
 # Make sure that the script will "exit 0" on success or any other 
-
 # value on error. 
-
 #
-
 # In order to enable or disable this script just change the execution 
-
 # bits. 
-
 #
-
 # By default this script does nothing. 
-
 # Print the IP address 
-
 _IP=$(hostname -I) || true 
-
 if [ "$_IP" ]; then 
-
 printf "My IP address is %s\n" "$_IP" 
-
 fi 
-
 ## trivial example – print environment to console: 
-
 /usr/bin/env 
-
-exit 0 4.2.4  Advanced Usage 
+exit 0
+```
+### 4.2.4  Advanced Usage 
 
 #### 4.2.4.1  Programs That Do Not Exit Immediately 
 
@@ -508,16 +347,18 @@ you will need to do this a root or with  sudo .
 
 2.  Insert the following: 
 
-> #!/bin/sh -e
-> # your code goes below this line
-> # and above this one
-> exit 0
+```
+#!/bin/sh -e
+# your code goes below this line
+# and above this one
+exit 0
+```
 
 The second and third comments are optional. 
 
 3.  Save and close. 
 
-4.  If required copy to  /etc/rc.local . Again you will need to do so as root or with  sudo .
+4.  If required copy to `/etc/rc.local` . Again you will need to do so as root or with  sudo .
 
 5.  Ensure the owner and group are correct: 
 
